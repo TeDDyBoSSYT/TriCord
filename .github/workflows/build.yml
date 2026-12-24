@@ -1,0 +1,52 @@
+name: Build TriCord
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install bannertool and makerom
+        run: |
+          set -e
+          apt-get update -qq
+          apt-get install -y -qq git build-essential cmake pkg-config unzip curl
+
+          git clone --recursive --depth 1 https://github.com/carstene1ns/3ds-bannertool.git /tmp/bannertool
+          cmake -S /tmp/bannertool -B /tmp/bannertool/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/bannertool/build -j$(nproc)
+          find /tmp/bannertool/build -type f -name bannertool -exec install -m 0755 {} /usr/local/bin/bannertool \;
+
+          curl -fsSL -o /tmp/makerom.zip \
+            https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.18.4/makerom-v0.18.4-ubuntu_x86_64.zip
+          unzip -oq /tmp/makerom.zip -d /tmp/makerom
+          find /tmp/makerom -type f -name makerom -exec install -m 0755 {} /usr/local/bin/makerom \;
+
+          bannertool -v || true
+          makerom -v || true
+
+      - name: Build TriCord
+        run: make -j$(nproc)
+
+      - name: Build Sysmodule
+        run: make -C sysmodule -j$(nproc)
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: TriCord-3DS
+          path: |
+            *.3dsx
+            *.cia
+            *.elf
+            sysmodule/*.cxi
