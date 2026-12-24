@@ -1,0 +1,76 @@
+BasicInfo:
+  Title                   : "TriCord Voice Sysmodule"
+  ProductCode             : "CTR-P-TCVD"
+  Logo                    : None
+
+Option:
+  UseOnSD                 : true
+  FreeProductCode         : true
+  MediaFootprint          : MediaSize
+  EnableCrypt             : false
+  EnableCompress          : false
+
+SystemControlInfo:
+  SaveDataSize            : 0KB
+  RemovableMenus          : false
+  UseExtSaveData          : false
+  CoreVersion               : 2
+  DescVersion             : 2
+  ReleaseKernelVersion    : "02.46.00"
+  StackSize               : 0x2000
+  MemoryType              : System
+  HandleTableSize         : 0x200
+  SystemMode              : 64MB
+  SystemModeExt           : Legacy
+  AffinityMask            : 1
+  IdealProcessor          : 1
+  Priority                : 0x30
+  MaxCpu                  : 0x18
+
+AccessControlInfo:
+  CoreVersion             : 2
+  DescVersion             : 2
+  ReleaseKernelVersion    : "02.46.00"
+  MemoryType              : System
+  IdealProcessor          : 1
+  AffinityMask            : 1
+  HandleTableSize         : 0x200
+  SystemCallAccess:
+    SvcControlMemory: true
+    SvcQueryMemory: true
+    SvcExitProcess: true
+    SvcGetProcessId: true
+    SvcCreateThread: true
+    SvcExitThread: true
+    SvcSleepThread: true
+    SvcCreateMutex: true
+    SvcAcquireMutex: true
+    SvcReleaseMutex: true
+    SvcCreateEvent: true
+    SvcSignalEvent: true
+    SvcClearEvent: true
+    SvcWaitSynchronization: true
+    SvcCloseHandle: true
+    SvcArbitrateAddress: true
+    SvcConnectToPort: true
+    SvcSendSyncRequest: true
+    SvcReplyAndReceive: true
+    SvcAcceptSession: true
+    SvcCreatePort: true
+    SvcManageNamedPort: true
+    SvcGetSystemTick: true
+    SvcOutputDebugString: true
+  ServiceAccessControl:
+    - srv:
+    - csnd:SND
+    - mic:u
+    - ac:u
+    - soc:u
+    - cfg:u
+  InterruptNumbers:
+  IORegisterAccess:
+  MemoryMapping:
+  FileSystemAccess:
+    - DirectSdmc
+  IoAccessControl:
+  OtherAttributes:
