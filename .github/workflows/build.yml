@@ -1,0 +1,35 @@
+name: Build TriCord
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install 3DS libraries
+        run: |
+          dkp-pacman -Sy --noconfirm \
+            3ds-curl 3ds-mbedtls 3ds-zlib \
+            3ds-libctru 3ds-citro3d 3ds-citro2d
+
+      - name: Build TriCord
+        run: make -j$(nproc)
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: TriCord-3DS
+          path: |
+            *.3dsx
+            *.cia
+            *.elf
